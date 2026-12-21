@@ -52,17 +52,20 @@ npx skills update
 
 ### 公开技能 (`tooyoung:`)
 
-| 技能                | 命令                            | 描述                                      |
-| ------------------- | ------------------------------- | ----------------------------------------- |
-| blobity-cursor      | `/tooyoung:blobity-cursor`      | 为桌面落地页添加 Blobity 光标特效         |
-| cc-features         | `/tooyoung:cc-features`         | 查看 Claude Code 发布亮点速览（中文）     |
-| cc-session-cleaner  | `/tooyoung:cc-session-cleaner`  | 清理当前项目中选中的 Claude Code 会话     |
-| codex-features      | `/tooyoung:codex-features`      | 查看 OpenAI Codex 发布亮点速览（中文）    |
-| excalidraw-artist   | `/tooyoung:excalidraw-artist`   | 创建或保留原风格编辑 Excalidraw 手绘图表  |
-| gh-star-list        | `/tooyoung:gh-star-list`        | 经确认将 GitHub Stars 分类整理到 Lists    |
-| ink-reader          | `/tooyoung:ink-reader`          | 将可访问 URL 读取为 Markdown，含兜底策略  |
-| neoblo-landing-page | `/tooyoung:neoblo-landing-page` | 构建 Neobrutalism + Blobity 风格落地页    |
-| persona-define      | `/tooyoung:persona-define`      | 为 Claude Code 定义个性化身份风格（人设） |
+| 技能                | 命令                            | 描述                                                                  |
+| ------------------- | ------------------------------- | --------------------------------------------------------------------- |
+| blobity-cursor      | `/tooyoung:blobity-cursor`      | 为桌面落地页添加 Blobity 光标特效                                     |
+| cc-features         | `/tooyoung:cc-features`         | 查看 Claude Code 发布亮点速览（中文）                                 |
+| cc-session-cleaner  | `/tooyoung:cc-session-cleaner`  | 清理当前项目中选中的 Claude Code 会话                                 |
+| codex-features      | `/tooyoung:codex-features`      | 查看 OpenAI Codex 发布亮点速览（中文）                                |
+| excalidraw-artist   | `/tooyoung:excalidraw-artist`   | 创建或保留原风格编辑 Excalidraw 手绘图表                              |
+| gh-star-list        | `/tooyoung:gh-star-list`        | 经确认将 GitHub Stars 分类整理到 Lists                                |
+| ink-reader          | `/tooyoung:ink-reader`          | 将可访问 URL 读取为 Markdown，含兜底策略                              |
+| neoblo-landing-page | `/tooyoung:neoblo-landing-page` | 构建 Neobrutalism + Blobity 风格落地页                                |
+| persona-define      | `/tooyoung:persona-define`      | 为 Claude Code 定义个性化身份风格（人设）                             |
+| ship-build          | `/tooyoung:ship-build`          | Plan/Design/Build 工程微操（`how/why`、`architect`、`tdd`、`deslop`） |
+| ship-team           | `/tooyoung:ship-team`           | 持续性专项三级会话架构与跨载体协作（显式触发）                        |
+| ship-verify         | `/tooyoung:ship-verify`         | 深度验收与 PR 交付（`blast-radius`、`interrogate`、`verify-<app>`）   |
 
 ## 本地配置
 
@@ -95,7 +98,10 @@ oh-my-daily-skills/
 │   ├── gh-star-list/
 │   ├── ink-reader/
 │   ├── neoblo-landing-page/
-│   └── persona-define/
+│   ├── persona-define/
+│   ├── ship-build/
+│   ├── ship-team/
+│   └── ship-verify/
 ├── AGENTS.md
 └── README.md
 ```

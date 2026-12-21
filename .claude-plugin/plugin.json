@@ -1,6 +1,6 @@
 {
   "name": "oh-my-daily-skills",
-  "version": "5.0.1",
+  "version": "5.1.0",
   "description": "Daily-driver public skills for release highlights, URL reading, diagram drawing, web design, GitHub star organization, and more.",
   "author": {
     "name": "shiqkuangsan"
@@ -23,6 +23,9 @@
     "ink-reader",
     "excalidraw",
     "neoblo",
-    "persona"
+    "persona",
+    "ship-team",
+    "ship-build",
+    "ship-verify"
   ]
 }

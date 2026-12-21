@@ -1,0 +1,3 @@
+# Explicit-only for Codex: prevents small one-off tasks from accidentally launching a three-tier team.
+policy:
+  allow_implicit_invocation: false
