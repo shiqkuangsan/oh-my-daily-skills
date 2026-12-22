@@ -1,35 +1,45 @@
 ---
 name: tooyoung:ship-team
-description: "Use ONLY when the user explicitly triggers a long-running multi-session engineering team: three-tier architecture (Head / 4 TLs / Executors), cold-starting a project team, onboarding/rotating a TL, configuring three-lane triage, or coordinating multi-harness (Antigravity / Codex / Claude Code) parallel work. Do NOT trigger for single-turn small tasks. Triggers: ship-team, 三级架构, 拉三级班子, 冷启动专项, 多载体协作."
+description: "Use ONLY when the user explicitly triggers structured multi-agent engineering collaboration: Mode A single-session multi-agent closed loop (solo-loop, default for most complex tasks and Codex) or Mode B persistent multi-session three-tier team (Head / 4 TLs / Executors for multi-week / multi-machine epics). Do NOT trigger for single-turn trivial tasks. Triggers: ship-team, 单会话闭环, solo-loop, 三级架构, 拉三级班子, 冷启动专项, 多载体协作."
 disable-model-invocation: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: shiqkuangsan
   visibility: public
 ---
 
-# Ship Team — 三级会话架构与专项协作
+# Ship Team — 双模式多 Agent 工程协作（单会话闭环 / 三级班子）
 
-面向持续性多线研发专项的跨项目、跨载体协作蓝本。**单次小任务不启用**；仅在用户主动触发长期专项、冷启动班子或接班换血时使用。
+面向中大型研发任务与持续性多线专项的跨项目、跨载体协作蓝本。**单次简单小任务不启用**；按任务体量在两种形态间选档，不杀鸡用牛刀。
 
 套件协作：`tooyoung:ship-team`（组织与流转） + `tooyoung:ship-build`（Plan/Design/Build 微操） + `tooyoung:ship-verify`（Test/Deploy 深度验收与验收剧本）。
 
+## 双模式选型（先选档，再开工）
+
+| 形态                                                          | 适用场景                                                                                                      | 交互与子 Agent 形态                                                                                               | 运行态开销                                                                                |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| **Mode A：单会话多 Agent 闭环（`solo-loop`，默认首选）**      | 80%+ 的中大型功能、复杂重构、多文件 bug、跨模块改造；尤其适合 **Codex** 与单人推进项目（同时并行 1–3 条切片） | **只盯 1 个主控会话**，按阶段派发临时 Fresh 子 Agent（调研 / 开发 / 独立验收 / 对抗），用完即收；零切窗口、零传话 | 免建三件套（跨多天按需记轻量交接或 CatPaw）；详见 `references/solo-loop.md`               |
+| **Mode B：多会话常驻三级班子（`multi-session`，超大型专项）** | 持续数周、同时并行 >3 条互不重叠模块线、或多机多载体长期并发协作的重型专项                                    | 首脑 + 四角色常驻 TL + 杂事日常（5–6 个独立会话）+ 三级执行者                                                     | 维护 `ROADMAP` / `DECISIONS` / `ALLOCATIONS` 三件套；详见下文与 `references/templates.md` |
+
+> 默认先走 **Mode A（`solo-loop`）**；仅当用户明确要求拉常驻三级班子，或任务已超出单会话并行/周期承载上限时，再升档 **Mode B**。
+
 ## 优先级与边界
 
-`当前用户当次指令 > 目标项目 AGENTS.md 与仓库硬门禁 > 本套件`。本套件**不自动授予**任何 Git 远端推送、PR 合并、发版部署、生产写或凭据操作权限；所有高危操作须按项目授权表与阻塞闸门当次亲口确认。
+`当前用户当次指令 > 目标项目 AGENTS.md 与仓库硬门禁 > 本套件`。本套件**不自动授予**任何 Git 远端推送、PR 合并、发版部署、生产写或凭据操作权限；所有高危操作须按项目授权表与阻塞闸门当次亲口确认（Mode A 统一在本主控会话收确认；Mode B 按首脑/线上 TL 专属会话分收）。
 
 ## Resource Routing
 
 按当前动作只读需要的参考文件，不全量加载：
 
-| 场景                                                                       | 读取文件                        |
-| -------------------------------------------------------------------------- | ------------------------------- |
-| Antigravity / Codex / Claude Code 原语映射、多机并发防撞、可选 CatPaw 联动 | `references/harness-adapter.md` |
-| 新专项冷启动，生成 `ROADMAP` / `DECISIONS` / `ALLOCATIONS` 初始运行态      | `references/templates.md`       |
-| 开发 TL 拆解与实现微操                                                     | 转调用 `tooyoung:ship-build`    |
-| 验收 TL 深度验收、验收剧本与 PR 交付                                       | 转调用 `tooyoung:ship-verify`   |
+| 场景                                                                                                    | 读取文件                        |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| **Mode A 单会话多 Agent 闭环**（默认首选：指挥官铁律、五步流水线、Builder/Verifier 派单模板与升档信号） | `references/solo-loop.md`       |
+| Antigravity / Codex / Claude Code 原语映射、多机并发防撞、可选 CatPaw 联动                              | `references/harness-adapter.md` |
+| **Mode B** 新专项冷启动，生成 `ROADMAP` / `DECISIONS` / `ALLOCATIONS` 初始运行态                        | `references/templates.md`       |
+| 开发侧拆解、骨架设计与实现清洗                                                                          | 转调用 `tooyoung:ship-build`    |
+| 验收侧深度验收、验收剧本与 PR 交付                                                                      | 转调用 `tooyoung:ship-verify`   |
 
-## 三级分工与常驻角色边界
+## Mode B：三级分工与常驻角色边界（超大型长期专项）
 
 ```text
 用户
