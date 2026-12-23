@@ -3,7 +3,7 @@ name: tooyoung:ship-team
 description: "Use ONLY when the user explicitly triggers structured multi-agent engineering collaboration: Mode A single-session multi-agent closed loop (solo-loop, default for most complex tasks and Codex) or Mode B persistent multi-session three-tier team (Head / 4 TLs / Executors for multi-week / multi-machine epics). Do NOT trigger for single-turn trivial tasks. Triggers: ship-team, 单会话闭环, solo-loop, 三级架构, 拉三级班子, 冷启动专项, 多载体协作."
 disable-model-invocation: true
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   author: shiqkuangsan
   visibility: public
 ---
