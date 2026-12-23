@@ -3,7 +3,7 @@ name: tooyoung:ship-team
 description: "Use ONLY when the user explicitly triggers structured multi-agent engineering collaboration: Mode A single-session multi-agent closed loop (solo-loop, default for most complex tasks and Codex) or Mode B persistent multi-session three-tier team (Head / 4 TLs / Executors for multi-week / multi-machine epics). Do NOT trigger for single-turn trivial tasks. Triggers: ship-team, 单会话闭环, solo-loop, 三级架构, 拉三级班子, 冷启动专项, 多载体协作."
 disable-model-invocation: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: shiqkuangsan
   visibility: public
 ---
@@ -31,13 +31,13 @@ metadata:
 
 按当前动作只读需要的参考文件，不全量加载：
 
-| 场景                                                                                                    | 读取文件                        |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| **Mode A 单会话多 Agent 闭环**（默认首选：指挥官铁律、五步流水线、Builder/Verifier 派单模板与升档信号） | `references/solo-loop.md`       |
-| Antigravity / Codex / Claude Code 原语映射、多机并发防撞、可选 CatPaw 联动                              | `references/harness-adapter.md` |
-| **Mode B** 新专项冷启动，生成 `ROADMAP` / `DECISIONS` / `ALLOCATIONS` 初始运行态                        | `references/templates.md`       |
-| 开发侧拆解、骨架设计与实现清洗                                                                          | 转调用 `tooyoung:ship-build`    |
-| 验收侧深度验收、验收剧本与 PR 交付                                                                      | 转调用 `tooyoung:ship-verify`   |
+| 场景                                                                                                              | 读取文件                        |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| **Mode A 单会话多 Agent 闭环**（默认首选：指挥官铁律、五步流水线、模型分档、Builder/Verifier 派单模板与升档信号） | `references/solo-loop.md`       |
+| Antigravity / Codex / Claude Code 原语映射、多机并发防撞、可选 CatPaw 联动                                        | `references/harness-adapter.md` |
+| **Mode B** 新专项冷启动，生成 `ROADMAP` / `DECISIONS` / `ALLOCATIONS` 初始运行态                                  | `references/templates.md`       |
+| 开发侧拆解、骨架设计与实现清洗                                                                                    | 转调用 `tooyoung:ship-build`    |
+| 验收侧深度验收、验收剧本与 PR 交付                                                                                | 转调用 `tooyoung:ship-verify`   |
 
 ## Mode B：三级分工与常驻角色边界（超大型长期专项）
 
