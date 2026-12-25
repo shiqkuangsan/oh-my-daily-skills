@@ -47,7 +47,7 @@
    - 按“风险最高未知优先”拆成可独立验证的原子单元。
 3. **Phase C 实验式推进**：
    - 每个单元：陈述假设 → 最小改动 → 对照真实产物检查（绝不轻信子代理自述，过得太轻松先怀疑观测手段）→ 只撤回本次实验中无效的改动；
-   - 结论严格三态：`VERIFIED` / `NOT VERIFIED` / `INCONCLUSIVE`（**`INCONCLUSIVE` 一律不算通过**）。
+   - 结论严格三态：`VERIFIED` / `NOT VERIFIED` / `INCONCLUSIVE`（**`INCONCLUSIVE` 一律不算通过**，交接验收时按 `BLOCKED` 报告）。
 4. **Phase D 复用已有决策记录，允许且需要独立日志时采用 `decisions.tsv`**：
    - 单行追加 TSV（制表符分隔），6 列：`ts` / `phase` / `decision` / `why` / `evidence` / `result`；
    - **`evidence` 只写指针（commit SHA、`file:line`、截图/日志路径），严禁写散文**；

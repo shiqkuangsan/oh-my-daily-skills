@@ -2,7 +2,7 @@
 name: tooyoung:ship-build
 description: "Use ship-build for engineering implementation, tracing unfamiliar behavior, designing shared interfaces, reproducing bugs with TDD, cleaning a diff (deslop), or breaking repeated failed fixes. Works standalone or under a task lead. Does not launch a team."
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   author: shiqkuangsan
   visibility: public
 ---

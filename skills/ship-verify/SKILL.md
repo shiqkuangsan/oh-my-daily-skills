@@ -2,7 +2,7 @@
 name: tooyoung:ship-verify
 description: "Use ship-verify for task acceptance, cross-task integration checks, independent diff review, blast-radius analysis, interrogate, comment-sicko, benchmark validation, verify-playbook or PR readiness. Verification does not authorize merging or deployment."
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   author: shiqkuangsan
   visibility: public
 ---
