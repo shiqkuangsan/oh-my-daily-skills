@@ -1,51 +1,33 @@
 ---
 name: tooyoung:ship-build
-description: "Use for disciplined Plan / Design / Build engineering workflows in any project (standalone or inside a ship-team Dev TL lane): tracing unfamiliar code (how/why), sketching types and module boundaries before coding (architect/prototype), pragmatic TDD bug fixes, pre-commit AI slop cleanup (deslop), breaking failed-fix loops (Attack the Premise), or structuring long/unattended work (figure-it-out / decisions.tsv). Triggers: ship-build, how why, architect, deslop, tdd, 先定骨架, 去AI味."
+description: "Use ship-build for engineering implementation, tracing unfamiliar behavior, designing shared interfaces, reproducing bugs with TDD, cleaning a diff (deslop), or breaking repeated failed fixes. Works standalone or under a task lead. Does not launch a team."
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   author: shiqkuangsan
   visibility: public
 ---
 
-# Ship Build — Plan / Design / Build 工程微操
+# Ship Build · 从业务目标到可验收的改动
 
-覆盖单个开发任务的“理解 → 定骨架 → 编码与提交前清洗”闭环。可独立单兵使用，也可由 `tooyoung:ship-team` 的开发 TL 与三级执行者直接调用。
+独立使用时由当前会话跟进目标。在团队中由任务负责人（TL）保留业务上下文，开发者只修改分配范围。遵守用户要求、项目规则与现有授权。只问原理或方案时保持只读。
 
-## 优先级与边界
+## 先确定边界
 
-`当前用户当次指令 > 目标项目 AGENTS.md 与检查矩阵 > 本 Skill`。本 Skill 不自动授予 commit、push、分支改写或外部操作权限；涉及不可逆或高风险操作一律停下来请示。
+- 用一句话说明用户应该观察到的结果。确认不做的部分、基线、可写范围、已有改动和必跑检查。遇到冲突先保护现场，继续不受影响的工作。
+- 局部改动沿用现有设计。陌生代码先追踪入口、状态变化与调用方，再从历史记录核实动机。区分事实和推测。
+- 跨任务修改先约定接口示例、状态所有者、错误语义、兼容方式与合入顺序。共享文件由一人写。约定变化时先通知负责人和消费者，更新受影响的测试。
+- 调研、设计取舍、原型或长期工作按需读 [理解与设计](references/understand-and-design.md)。仅在当前任务允许时创建额外文件或派发工作。
 
-## Resource Routing
+## 实现与自测
 
-按任务阶段只读需要的参考文件，不整套硬加载：
+1. 修缺陷优先用低成本真实路径复现，保留失败证据，再修复并复跑。无法取得修前证据时说明原因和替代检查。
+2. 实现最小完整行为。核对正常、失败和边界路径。连续两轮基于同一假设失败时，停下直接验证该假设，再决定下一步。
+3. 交付前检查相对基线的所有相关改动，包括已提交、暂存、未暂存和新增文件。清掉本次引入的冗余，保留必要约束。最后一次修改后重跑受影响检查及项目必跑项。
+4. 需要 TDD、类型边界、清理或失败排查时读 [实现与清理](references/build-and-clean.md)。不顺手改无关规则、安装 hook 或扩大重构。
 
-| 当前场景                                                                                                                                              | 读取文件                              |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| 陌生模块/上游代码调研（`how` / `why` / `teach`）、跨边界设计（`architect` / 原型 / `arena`）、超长或无人值守任务（`figure-it-out` / `decisions.tsv`） | `references/understand-and-design.md` |
-| 修 bug（克制版 `tdd`）、提交前清洗（`deslop`）、类型与边界纪律、连败破局（`Attack the Premise`）、重复纠偏固化（`Encode Lessons in Structure`）       | `references/build-and-clean.md`       |
-| 需要深度验收（`blast-radius` / `interrogate` / `comment-sicko` / 验收剧本 / PR 交付）                                                                 | 转调用 `tooyoung:ship-verify`         |
+## 交给验收者
 
-## 核心工作流（按改动复杂度裁剪，不给小活加戏）
-
-1. **先理解再动刀（Plan）**
-   - 熟模块跳过调研；接手无工程文档的老模块或上游 fork 代码前，先做 **`how`**（只读查码建心智模型）+ **`why`**（只读 Git/PR/DEC 记录厘清动机，显式区分作者原话、推断与记录缺失）。
-   - 仅超长迁移、多阶段重构或无人值守大活才启 **`figure-it-out` + `decisions.tsv`**（先定可证伪完成谓词、先建带基线的验证脚手架，结论只认 `VERIFIED / NOT VERIFIED / INCONCLUSIVE`）。
-2. **先定骨架再写逻辑（Design）**
-   - 改动跨函数/模块边界、改多文件，或准备把实现派给轻量执行者前，先做轻量 **`architect`**：画出两套骨架（类型、接口签名、模块边界），选“每块状态单一所有者、每件事只有一种做法、调用方知道最少”的那套。
-   - 遇到能跑实验决定的分歧（布局、算法、耗时），直接在临时目录跑轻量**原型**比截图或数据，不在对话里空辩。
-   - **`arena`**（多候选并发隔离实现 + 打分选底座 + 手工嫁接 1–2 个亮点）仅限高代价单向门设计，常规任务不开。
-3. **写对并清干净再交付（Build）**
-   - **克制版 TDD**：bugfix 与核心规则改动有清晰低成本本地测试路径时，先写必现失败测试再修，回报附**修前失败 + 修后通过**真实输出；无低成本路径时不造假 mock 测试，改用最接近的可执行复现。
-   - **全车道提交前 `deslop`**：交付或提交前必扫一遍 diff，清掉多余注释、信任路径上多余 `try/catch`、绕类型的 `as any`、深层嵌套与周边风格不符改动；保持行为不变。
-   - **质疑前提（`Attack the Premise`）**：基于同一假设连续 2 轮过不了同一门禁时，立即停手把假设写出来直接验证前提本身，绝不堆第 3 个补丁。
-   - **默认换新执行者**：子代理返工或下一轮修复默认派全新实例（附原任务、增量指令与上轮报告/分支），仅保留未提交改动或在跑进程代价高时复用旧实例。
-   - **结构固化（`Encode Lessons in Structure`）**：同一条人工纠偏重复出现两次，优先改造成类型、lint、hook 或校验脚本，而不是继续堆长文档。
-
-## 交付回报最小要素
-
-完成一轮构建后，简明给出：
-
-- 改动目的与落地骨架（涉及设计取舍时附一句理由）；
-- 实际运行过的检查命令与真实结果（bugfix 附修前失败与修后通过证据，未测项如实标明）；
-- `deslop` 清理了什么（若无冗余则一行说明）；
-- 若为跨文件/高风险改动，附上给验收方的核心影响点或转交 `tooyoung:ship-verify`。
+- 给出目标、改动范围、检查命令与结果、修前修后证据、未测项、共享影响和运行环境。说明服务由哪个版本构建，不能确认时请验收者重建或重启专属实例。
+- 干净的 Git 工作区交付完整提交 SHA（提交标识）。有未提交改动时提供基线、相关差异和新增文件清单，另附可复核的内容快照。可冻结写入，对双方约定的完整输入逐文件记录路径、类型、权限和内容摘要，含删除及重命名。仅记录必要信息，排除凭据。无 Git 时同样按内容交接。
+- 验收前后保持输入稳定。不能复核版本时标明缺口，不用 HEAD 代替未提交内容。提交、推送、合入和部署各按实际授权执行。
+- 开发者只报告自测结果。团队功能或高风险改动交由未参与实现的验收者复核，可用时调用 `tooyoung:ship-verify`。返工附原失败证据与新版本。

@@ -52,20 +52,20 @@ npx skills update
 
 ### Public Skills (`tooyoung:`)
 
-| Skill               | Command                         | Description                                                                                        |
-| ------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------- |
-| blobity-cursor      | `/tooyoung:blobity-cursor`      | Add desktop Blobity cursor effects to landing pages                                                |
-| cc-features         | `/tooyoung:cc-features`         | Show Claude Code release highlights in Chinese                                                     |
-| cc-session-cleaner  | `/tooyoung:cc-session-cleaner`  | Clean selected Claude Code sessions for current project                                            |
-| codex-features      | `/tooyoung:codex-features`      | Show OpenAI Codex release highlights in Chinese                                                    |
-| excalidraw-artist   | `/tooyoung:excalidraw-artist`   | Create or style-preserve Excalidraw diagrams                                                       |
-| gh-star-list        | `/tooyoung:gh-star-list`        | Organize GitHub starred repos into Lists after confirmation                                        |
-| ink-reader          | `/tooyoung:ink-reader`          | Read accessible URLs into Markdown with fallback strategies                                        |
-| neoblo-landing-page | `/tooyoung:neoblo-landing-page` | Build Neobrutalism + Blobity landing pages from scratch                                            |
-| persona-define      | `/tooyoung:persona-define`      | Define personalized identity style for Claude Code                                                 |
-| ship-build          | `/tooyoung:ship-build`          | Plan, design, and build workflows (`how/why`, `architect`, `tdd`, `deslop`)                        |
-| ship-team           | `/tooyoung:ship-team`           | Dual-mode multi-agent collaboration: single-session `solo-loop` or three-tier team (explicit-only) |
-| ship-verify         | `/tooyoung:ship-verify`         | Verification & PR delivery (`blast-radius`, `interrogate`, `verify-<app>`)                         |
+| Skill               | Command                         | Description                                                                 |
+| ------------------- | ------------------------------- | --------------------------------------------------------------------------- |
+| blobity-cursor      | `/tooyoung:blobity-cursor`      | Add desktop Blobity cursor effects to landing pages                         |
+| cc-features         | `/tooyoung:cc-features`         | Show Claude Code release highlights in Chinese                              |
+| cc-session-cleaner  | `/tooyoung:cc-session-cleaner`  | Clean selected Claude Code sessions for current project                     |
+| codex-features      | `/tooyoung:codex-features`      | Show OpenAI Codex release highlights in Chinese                             |
+| excalidraw-artist   | `/tooyoung:excalidraw-artist`   | Create or style-preserve Excalidraw diagrams                                |
+| gh-star-list        | `/tooyoung:gh-star-list`        | Organize GitHub starred repos into Lists after confirmation                 |
+| ink-reader          | `/tooyoung:ink-reader`          | Read accessible URLs into Markdown with fallback strategies                 |
+| neoblo-landing-page | `/tooyoung:neoblo-landing-page` | Build Neobrutalism + Blobity landing pages from scratch                     |
+| persona-define      | `/tooyoung:persona-define`      | Define personalized identity style for Claude Code                          |
+| ship-build          | `/tooyoung:ship-build`          | Plan, design, and build workflows (`how/why`, `architect`, `tdd`, `deslop`) |
+| ship-team           | `/tooyoung:ship-team`           | Task leads, shared roles and integration checks (explicit invocation only)  |
+| ship-verify         | `/tooyoung:ship-verify`         | Verification & PR delivery (`blast-radius`, `interrogate`, `verify-<app>`)  |
 
 ## Local Configuration
 
